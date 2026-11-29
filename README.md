@@ -12,7 +12,7 @@ Infrastructure / Cloud / DevOps / SRE / Platform Engineering
 
 ## 대표 프로젝트
 
-- **hm-infrastructure** — 외주 · 실사용 서비스 · OCI, Nginx, PM2, MariaDB, 백업, 로그 자동화 · 공개 준비 중
+- **[hm-infrastructure](https://github.com/euneun023/hm-infrastructure)** — 외주 · 실사용 서비스 · OCI, Nginx, PM2, MariaDB, 백업, 로그 자동화
 - **[commerce](https://github.com/euneun023/commerce)** — 개인 실습 · EKS, Terraform, GitOps, 모니터링 · 공개 저장소
 - **[tripprice-engineering](https://github.com/euneun023/tripprice-engineering)** — 개인 · AI 지원 개발 · 데이터 수집·검증, 실패 격리
 - **[ai-document-intelligence](https://github.com/euneun023/ai-document-intelligence)** — 개인 · AI 지원 개발 · 단계별 검색·검수, 비용 통제
@@ -45,7 +45,7 @@ Infrastructure / Cloud / DevOps / SRE / Platform Engineering
 
 ### commerce — AWS EKS · GitOps 실습
 
-개인 실습 · 2026년 · AWS 리소스 삭제 완료
+개인 실습 · 2026.01–2026.04 · AWS 리소스 삭제 완료
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/commerce-dark.svg">
