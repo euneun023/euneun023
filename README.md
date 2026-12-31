@@ -5,14 +5,14 @@ Infrastructure / Cloud / DevOps / SRE / Platform Engineering
 
 기술지원 업무에서 로그와 정상 사례를 비교하며 장애 원인을 좁히는 일을 해왔습니다. 지금은 직접 서비스를 운영하며 반복 작업을 줄이고 장애 대응에 필요한 환경을 구성하고 있습니다.
 
-- **실무** B2B 리포팅 솔루션 기술지원·운영 2년 8개월(2023.06–2026.01). 원격지원 월 약 30~100건 대응, 이후 약 12개 사이트 정기점검·현장 지원
+- **실무** B2B 리포팅 솔루션 기술지원·운영 2년 8개월(2023.06–2026.01). 원격지원 월 약 30~100건 대응, 이후 약 15개 사이트 정기점검·현장 지원
 - **운영 중** 외주로 구축한 실사용 웹서비스를 OCI에서 혼자 운영(2025.11–)
 - **실습** AWS EKS · Terraform · GitOps · Prometheus 환경 구축과 장애 분석 기록
 
 
 ## 대표 프로젝트
 
-- **[hm-infrastructure](https://github.com/euneun023/hm-infrastructure)** — 외주 · 실사용 서비스 · OCI, Nginx, PM2, MariaDB, 백업, 로그 자동화
+- **[hm-infrastructure](https://github.com/euneun023/hm-infrastructure)** — 외주 · 실사용 서비스 · OCI, Nginx, PM2, MySQL, 백업, 로그 자동화
 - **[commerce](https://github.com/euneun023/commerce)** — 개인 실습 · EKS, Terraform, GitOps, 모니터링 · 공개 저장소
 - **[tripprice-engineering](https://github.com/euneun023/tripprice-engineering)** — 개인 · AI 지원 개발 · 데이터 수집·검증, 실패 격리
 - **[ai-document-intelligence](https://github.com/euneun023/ai-document-intelligence)** — 개인 · AI 지원 개발 · 단계별 검색·검수, 비용 통제
@@ -21,7 +21,7 @@ Infrastructure / Cloud / DevOps / SRE / Platform Engineering
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/career-map-dark.svg">
-  <img src="assets/career-map-light.svg" width="500" alt="커리어 노선도. 실무 노선: 원격 기술지원(월 30~100건), 사이트 담당(약 12곳 정기점검), 배포·문서화(Docker, 폐쇄망 설치), 업무 자동화(Python, AI 지원). 확장 노선: 실서비스 운영(외주, OCI), 클라우드 실습(EKS, GitOps), 데이터·AI 작업(검증, 비용 통제).">
+  <img src="assets/career-map-light.svg" width="500" alt="커리어 노선도. 실무 노선: 원격 기술지원(월 30~100건), 사이트 담당(약 15곳 정기점검), 배포·문서화(Docker, 폐쇄망 설치), 업무 자동화(Python, AI 지원). 확장 노선: 실서비스 운영(외주, OCI), 클라우드 실습(EKS, GitOps), 데이터·AI 작업(검증, 비용 통제).">
 </picture>
 
 검은 노선은 회사에서 한 일, 파란 노선은 재직 후반부터 넓혀 온 운영·클라우드 작업입니다. 외주 서비스 운영은 재직 중에 시작했습니다. Linux·Windows와 Tomcat·JEUS·WebLogic 환경을 다뤘고, Docker 고객사 배포와 금융권 폐쇄망 설치·패치, WebLogic 영문 설치 매뉴얼 작성도 했습니다.
@@ -34,12 +34,11 @@ Infrastructure / Cloud / DevOps / SRE / Platform Engineering
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hm-dark.svg">
-  <img src="assets/hm-light.svg" width="560" alt="hm-infrastructure 구성 요약. 사용자 → Nginx → Node.js → MariaDB. PM2는 Node.js 프로세스 관리. Nginx 로그 → Python 및 Cron 보고서. MariaDB → SQL Dump → 외부 저장소. GitHub Actions로 배포.">
+  <img src="assets/hm-light.svg" width="560" alt="hm-infrastructure 구성 요약. 사용자 → Nginx → Node.js → MySQL. PM2는 Node.js 프로세스 관리. Nginx 로그 → Python 및 Cron 보고서. MySQL → SQL Dump 백업. GitHub Actions로 배포.">
 </picture>
 
 - OCI Linux 인스턴스를 직접 구성하고, Nginx(TLS·리버스 프록시)와 PM2로 Node.js 서비스를 운영합니다.
-- GitHub Actions로 배포하고, DB 비밀번호 같은 값은 GitHub Secrets로 분리했습니다.
-- DB 백업 파일(SQL Dump)은 인스턴스 외부 클라우드 저장소에 보관합니다.
+- GitHub Actions로 배포하며, 서버 상태가 예상과 다르면 배포를 멈추도록 했습니다.
 - Python과 Cron을 활용한 Nginx 로그 집계·보고서 자동화 작업을 진행했습니다.
 - 기능 개발에는 AI 코딩 도구를 활용했습니다. 서비스명·도메인·세부 설정은 공개하지 않습니다.
 
@@ -111,7 +110,7 @@ Infrastructure / Cloud / DevOps / SRE / Platform Engineering
 ## 다룬 기술
 
 - **실무** Linux(RHEL·CentOS·Ubuntu) · Windows Server · Tomcat · JEUS · WebLogic · Docker · Python(AI 지원 자동화)
-- **서비스 운영** OCI · Nginx · PM2 · MariaDB · GitHub Actions · Cron
+- **서비스 운영** OCI · Nginx · PM2 · MySQL · GitHub Actions · Cron
 - **개인 실습** AWS EKS · Terraform · Helm · ArgoCD · Karpenter · Prometheus · Grafana · Loki
 
 <sub>2026.11 기준 · 실무, 외주, 개인 실습, AI 지원 개발을 구분해 적었습니다.</sub>
